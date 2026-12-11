@@ -1,1 +1,17 @@
+# venv
+.venv/
+venv/
+env/
+
+# python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# pycharm
 .idea/
+
+# macos
+.DS_Store
+._*
