@@ -1,5 +1,6 @@
 """Constants."""
 
+
 # Display and rendering dimensions
 GRID_W: int = 200
 GRID_H: int = 150
@@ -25,4 +26,3 @@ MAX_BRUSH_RADIUS: int = 15
 # UI settings
 BG_COLOR: tuple[int, int, int] = (18, 18, 18)
 UI_BG_COLOR: tuple[int, int, int] = (30, 30, 30)
-

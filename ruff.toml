@@ -1,0 +1,15 @@
+line-length = 79
+
+[lint]
+select = [
+    "E",   # pycodestyle errors (PEP 8)
+    "W",   # pycodestyle warnings (PEP 8)
+    "N",   # pep8-naming (PEP 8)
+    "D",   # pydocstyle (PEP 257)
+    "I",   # isort (PEP 8 import order)
+    "F",   # Pyflakes
+    "UP",  # pyupgrade
+]
+
+[lint.pydocstyle]
+convention = "pep257"
