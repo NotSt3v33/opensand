@@ -8,8 +8,8 @@ import elements
 class Renderer:
     """Manage grid surface and render frames to display."""
 
-    def __init__(self) -> None:
-        self.canvas = pygame.Surface((config.GRID_W, config.GRID_H))
+    def __init__(self,grid) -> None:
+        self.canvas = pygame.Surface((grid.width, grid.height))
         self.canvas.fill(config.BG_COLOR)
         self.ui = pygame.Rect(0, config.CANVAS_H, config.CANVAS_W,
                                 config.CONTROL_PANEL_H)

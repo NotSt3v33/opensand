@@ -13,8 +13,8 @@ def main() -> None:
     window = pygame.display.set_mode((config.WINDOW_W,config.WINDOW_H))
     clock = pygame.time.Clock()
     pygame.display.set_caption("opensand")
-    r = renderer.Renderer()
     world = grid.Grid(config.GRID_W, config.GRID_H)
+    r = renderer.Renderer(world)
 
     #test placement
     world.cells[5 * world.width + 5] = Element.SAND

@@ -2,7 +2,12 @@ from elements import Element
 
 
 class Grid:
-    """Make a grid using a flat list with access to cell at y*width + x."""
+    """Make a grid using a flat list with access to cell at y*width + x.
+    A flat list is faster in this situation than two dimension because it is
+    the same order as pygame surface stores pixels, and swapping is faster
+    than 2d arrays. We will need to check for x going out of range, because it
+    will move to the adjacent row instead of failing.
+    """
 
     def __init__(self, width: int, height: int) -> None:
         """Create the grid and store values"""
