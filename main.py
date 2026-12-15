@@ -7,6 +7,7 @@ import grid
 import renderer
 from elements import Element
 
+
 def main() -> None:
     """Main event and render loop."""
     pygame.init()
@@ -17,13 +18,21 @@ def main() -> None:
     r = renderer.Renderer(world)
 
     #test placement
-    world.cells[5 * world.width + 5] = Element.SAND
     world.set_cell(67,69,Element.SAND)
     #check corners
     world.set_cell(0, 0, Element.SAND)
     world.set_cell(0, 149, Element.SAND)
     world.set_cell(199, 0, Element.SAND)
     world.set_cell(199, 149, Element.SAND)
+
+    for y in range(10, 140):
+        for x in range(70, 130):
+            world.set_cell(x, y, Element.SAND)
+    for y in range(10, 149):
+        world.set_cell(0, y, Element.SAND)
+    for y in range(10, 149):
+        world.set_cell(199, y, Element.SAND)
+
     #end of test
 
     running = True
@@ -31,8 +40,8 @@ def main() -> None:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-
-        r.render(window, world)
+        world.update()
+        r.render(window)
         pygame.display.flip()
         clock.tick(config.TARGET_FPS)
     pygame.quit()
