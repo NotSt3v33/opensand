@@ -18,6 +18,7 @@ class Grid:
         self.cells: list[int] = height * width * [Element.EMPTY]
         self.last_update: list[int] = height * width * [0]
         self.tick: int = 0
+        self.indexes = list(range(0, self.width))
     def in_bounds(self, x: int, y:int) -> bool:
         """Checks if cell is out of bounds."""
         if 0 <= x < self.width and 0 <= y < self.height:
@@ -42,33 +43,30 @@ class Grid:
         for x in range(0,self.width):
             for y in range(0,self.height):
                 self.set_cell(x,y,Element.EMPTY)
+                self.last_update[y * self.width + x] = 0
+    def is_free(self,x,y):
+        return self.in_bounds(x,y) and self.get_cell(x,y) == Element.EMPTY
     def update(self):
         self.tick += 1
         for y in range(self.height-1, -1, -1):
-            indexes = list(range(0,self.width))
-            random.shuffle(indexes)
-            for x in indexes:
+            random.shuffle(self.indexes)
+            for x in self.indexes:
                 current = self.get_cell(x,y)
-                if self.in_bounds(x,y+1):
-                    if current == Element.SAND:
-                        if self.get_cell(x, y + 1) == Element.EMPTY:
-                            self.swap_cells(x, y, x, y + 1)
-                            self.last_update[(y+1)*self.width + x] = self.tick
-                        else:
-                            bottom_right = False
-                            bottom_left = False
-                            direction = 0
-                            if self.in_bounds(x+1,y+1):
-                                if self.get_cell(x+1,y+1) == Element.EMPTY:
-                                    bottom_right = True
-                                    direction = 1
-                            if self.in_bounds(x-1,y+1):
-                                if self.get_cell(x-1,y+1) == Element.EMPTY:
-                                    bottom_left = True
-                                    direction = -1
-                            if bottom_right and bottom_left:
-                                direction = random.choice([-1,+1])
-                            if direction:
-                                self.swap_cells(x, y, x + direction, y + 1)
-                                self.last_update[(y+1)*self.width + x
-                                                 + direction] = self.tick
+                if (current == Element.EMPTY or
+                        self.last_update[y*self.width + x] == self.tick):
+                    continue
+                if current == Element.SAND:
+                    if self.is_free(x,y+1):
+                        self.swap_cells(x, y, x, y + 1)
+                        self.last_update[(y+1)*self.width + x] = self.tick
+                    else:
+                        directions = []
+                        if self.is_free(x+1,y+1):
+                            directions.append(1)
+                        if self.is_free(x-1,y+1):
+                            directions.append(-1)
+                        if directions:
+                            direction = random.choice(directions)
+                            self.swap_cells(x, y, x + direction, y + 1)
+                            self.last_update[(y+1)*self.width + x
+                                             + direction] = self.tick
