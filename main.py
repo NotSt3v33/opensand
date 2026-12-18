@@ -43,6 +43,7 @@ def main() -> None:
         world.update()
         r.render(window)
         pygame.display.flip()
+        pygame.display.set_caption(f"opensand FPS: {clock.get_fps():.0f}")
         clock.tick(config.TARGET_FPS)
     pygame.quit()
 

@@ -1,6 +1,6 @@
 import random
 
-from elements import Element
+from elements import Element, State, ELEMENT_STATE
 
 
 class Grid:
@@ -37,8 +37,7 @@ class Grid:
         i1: int = y1 * self.width + x1
         i2: int = y2 * self.width + x2
         self.cells[i1], self.cells[i2] = self.cells[i2], self.cells[i1]
-        self.last_update[i1], self.last_update[i2] = \
-            (self.last_update[i2], self.last_update[i1])
+        self.last_update[i2] = self.tick
     def clear(self):
         for x in range(0,self.width):
             for y in range(0,self.height):
@@ -46,6 +45,18 @@ class Grid:
                 self.last_update[y * self.width + x] = 0
     def is_free(self,x,y):
         return self.in_bounds(x,y) and self.get_cell(x,y) == Element.EMPTY
+    def powder(self,x,y):
+        if self.is_free(x, y + 1):
+            self.swap_cells(x, y, x, y + 1)
+        else:
+            directions = []
+            if self.is_free(x + 1, y + 1):
+                directions.append(1)
+            if self.is_free(x - 1, y + 1):
+                directions.append(-1)
+            if directions:
+                direction = random.choice(directions)
+                self.swap_cells(x, y, x + direction, y + 1)
     def update(self):
         self.tick += 1
         for y in range(self.height-1, -1, -1):
@@ -55,18 +66,5 @@ class Grid:
                 if (current == Element.EMPTY or
                         self.last_update[y*self.width + x] == self.tick):
                     continue
-                if current == Element.SAND:
-                    if self.is_free(x,y+1):
-                        self.swap_cells(x, y, x, y + 1)
-                        self.last_update[(y+1)*self.width + x] = self.tick
-                    else:
-                        directions = []
-                        if self.is_free(x+1,y+1):
-                            directions.append(1)
-                        if self.is_free(x-1,y+1):
-                            directions.append(-1)
-                        if directions:
-                            direction = random.choice(directions)
-                            self.swap_cells(x, y, x + direction, y + 1)
-                            self.last_update[(y+1)*self.width + x
-                                             + direction] = self.tick
+                if ELEMENT_STATE[current] == State.POWDER:
+                    self.powder(x,y)
