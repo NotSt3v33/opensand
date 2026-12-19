@@ -39,6 +39,7 @@ def main() -> None:
 
     running = True
     while running:
+        world.update()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -46,8 +47,6 @@ def main() -> None:
                 ctrl.handle_event(event)
         x,y = ctrl.update_mouse()
         radius = ctrl.radius
-
-        world.update()
         r.render(window,x,y,radius)
         pygame.display.flip()
         pygame.display.set_caption(f"opensand FPS: {clock.get_fps():.0f}")
