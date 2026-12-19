@@ -25,3 +25,4 @@ class Controls:
             self.grid.circle(x,y,self.radius,self.selected)
         elif pygame.mouse.get_pressed()[2]:
             self.grid.circle(x,y,self.radius,Element.EMPTY)
+        return x,y

@@ -26,3 +26,4 @@ MAX_BRUSH_RADIUS: int = 15
 # UI settings
 BG_COLOR: tuple[int, int, int] = (18, 18, 18)
 UI_BG_COLOR: tuple[int, int, int] = (30, 30, 30)
+PREVIEW_COLOR: tuple[int, int, int] = (200, 200, 200)

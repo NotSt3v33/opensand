@@ -44,10 +44,11 @@ def main() -> None:
                 running = False
             else:
                 ctrl.handle_event(event)
-        ctrl.update_mouse()
+        x,y = ctrl.update_mouse()
+        radius = ctrl.radius
 
         world.update()
-        r.render(window)
+        r.render(window,x,y,radius)
         pygame.display.flip()
         pygame.display.set_caption(f"opensand FPS: {clock.get_fps():.0f}")
         clock.tick(config.TARGET_FPS)
