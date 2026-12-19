@@ -37,6 +37,19 @@ class Grid:
             for dy in range(-radius, radius + 1):
                 if dx**2 + dy**2 <= (radius + 0.5)**2:
                     self.set_cell(x+dx, y+dy, value)
+    def line(self,x,y,last_pos, radius, value):
+        if last_pos is None:
+            self.circle(x,y,radius,value)
+        else:
+            dx = x - last_pos[0]
+            dy = y - last_pos[1]
+            steps = max(abs(dx),abs(dy))
+            if steps == 0:
+                self.circle(x,y,radius,value)
+                return
+            for i in range(0,steps+1):
+                self.circle(round(last_pos[0] + dx * i / steps), round(last_pos[1] + dy*i / steps), radius, value)
+
     def swap_cells(self, x1: int, y1: int, x2: int, y2: int):
         """Swaps values in two cells at given coordinates."""
         i1: int = y1 * self.width + x1

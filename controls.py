@@ -9,6 +9,7 @@ class Controls:
         self.selected = Element.SAND
         self.radius = config.DEFAULT_BRUSH_RADIUS
         self.grid = grid
+        self.last_pos = None
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
@@ -22,7 +23,11 @@ class Controls:
         x, y = pygame.mouse.get_pos()
         x, y = x // config.CELL_SIZE, y // config.CELL_SIZE
         if pygame.mouse.get_pressed()[0]:
-            self.grid.circle(x,y,self.radius,self.selected)
+            self.grid.line(x,y,self.last_pos,self.radius, self.selected)
+            self.last_pos = (x,y)
         elif pygame.mouse.get_pressed()[2]:
-            self.grid.circle(x,y,self.radius,Element.EMPTY)
+            self.grid.line(x,y,self.last_pos,self.radius, Element.EMPTY)
+            self.last_pos = (x,y)
+        else:
+            self.last_pos = None
         return x,y
