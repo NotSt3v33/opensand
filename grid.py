@@ -30,8 +30,13 @@ class Grid:
         return self.cells[y * self.width + x]
     def set_cell(self, x: int, y: int, value: int):
         """Sets the value inside cel;"""
-        self.cells[y * self.width + x] = value
-
+        if self.in_bounds(x, y):
+            self.cells[y * self.width + x] = value
+    def circle(self,x, y, radius, value):
+        for dx in range(-radius, radius + 1):
+            for dy in range(-radius, radius + 1):
+                if dx**2 + dy**2 <= (radius + 0.5)**2:
+                    self.set_cell(x+dx, y+dy, value)
     def swap_cells(self, x1: int, y1: int, x2: int, y2: int):
         """Swaps values in two cells at given coordinates."""
         i1: int = y1 * self.width + x1

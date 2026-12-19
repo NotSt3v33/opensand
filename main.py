@@ -3,6 +3,7 @@
 import pygame
 
 import config
+import controls
 import grid
 import renderer
 from elements import Element
@@ -16,6 +17,7 @@ def main() -> None:
     pygame.display.set_caption("opensand")
     world = grid.Grid(config.GRID_W, config.GRID_H)
     r = renderer.Renderer(world)
+    ctrl = controls.Controls(world)
 
     #test placement
     world.set_cell(67,69,Element.SAND)
@@ -40,6 +42,10 @@ def main() -> None:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            else:
+                ctrl.handle_event(event)
+        ctrl.update_mouse()
+
         world.update()
         r.render(window)
         pygame.display.flip()

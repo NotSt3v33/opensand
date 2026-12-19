@@ -20,7 +20,7 @@ MAX_TICKRATE: int = 480
 
 # Default brush parameters
 DEFAULT_BRUSH_RADIUS: int = 3
-MIN_BRUSH_RADIUS: int = 1
+MIN_BRUSH_RADIUS: int = 0
 MAX_BRUSH_RADIUS: int = 15
 
 # UI settings
