@@ -76,6 +76,23 @@ class Grid:
             if directions:
                 direction = random.choice(directions)
                 self.swap_cells(x, y, x + direction, y + 1)
+    def liquid(self,x,y):
+        if self.is_free(x, y + 1):
+            self.swap_cells(x, y, x, y + 1)
+        else:
+            directions = []
+            if self.is_free(x + 1, y + 1):
+                directions.append((1,1))
+            if self.is_free(x - 1, y + 1):
+                directions.append((-1,1))
+            if not directions:
+                if self.is_free(x + 1, y):
+                    directions.append((1,0))
+                if self.is_free(x - 1, y):
+                    directions.append((-1,0))
+            if directions:
+                direction = random.choice(directions)
+                self.swap_cells(x, y, x + direction[0], y + direction[1])
     def update(self):
         self.tick += 1
         for y in range(self.height-1, -1, -1):
@@ -87,3 +104,5 @@ class Grid:
                     continue
                 if ELEMENT_STATE[current] == State.POWDER:
                     self.powder(x,y)
+                elif ELEMENT_STATE[current] == State.LIQUID:
+                    self.liquid(x,y)

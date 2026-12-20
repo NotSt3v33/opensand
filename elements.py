@@ -12,6 +12,8 @@ class Element(IntEnum):
 
     EMPTY = 0
     SAND = 1
+    STONE = 2
+    WATER = 3
 
 class State(IntEnum):
     POWDER = 0
@@ -28,12 +30,15 @@ class ElementSpec:
     name: str
     color: tuple[int, int, int]
     hotkey: str | None
-    state : int
+    state: int
+    density: int
     flammable: bool = False
 
 ELEMENTS: dict[Element, ElementSpec] = {
-    Element.EMPTY: ElementSpec(name="Empty", color=BG_COLOR, hotkey=None, state = State.EMPTY),
-    Element.SAND: ElementSpec(name="Sand", color=(203, 189, 147), hotkey="1", state=State.POWDER)
+    Element.EMPTY: ElementSpec(name="Empty", color=BG_COLOR, hotkey=None, state = State.EMPTY, density=5),
+    Element.SAND: ElementSpec(name="Sand", color=(203, 189, 147), hotkey="1", state=State.POWDER, density=20),
+    Element.STONE: ElementSpec(name="Stone", color=(163,161,156), hotkey="2", state=State.SOLID, density=100),
+    Element.WATER: ElementSpec(name="Water", color=(0, 56, 255), hotkey="3", state=State.LIQUID, density=10)
 }
 
 # Translate cell IDs into (R, G, B) tuples.
@@ -43,4 +48,7 @@ ELEMENT_COLORS: tuple[tuple[int, int, int], ...] = tuple(
 )
 ELEMENT_STATE = tuple(
     ELEMENTS[elem].state for elem in Element
+)
+ELEMENT_DENSITY = tuple(
+    ELEMENTS[elem].density for elem in Element
 )
