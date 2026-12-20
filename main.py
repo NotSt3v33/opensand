@@ -19,24 +19,6 @@ def main() -> None:
     r = renderer.Renderer(world)
     ctrl = controls.Controls(world)
 
-    #test placement
-    world.set_cell(67,69,Element.SAND)
-    #check corners
-    world.set_cell(0, 0, Element.SAND)
-    world.set_cell(0, 149, Element.SAND)
-    world.set_cell(199, 0, Element.SAND)
-    world.set_cell(199, 149, Element.SAND)
-
-    for y in range(10, 140):
-        for x in range(70, 130):
-            world.set_cell(x, y, Element.SAND)
-    for y in range(10, 149):
-        world.set_cell(0, y, Element.SAND)
-    for y in range(10, 149):
-        world.set_cell(199, y, Element.SAND)
-
-    #end of test
-
     running = True
     while running:
         world.update()
