@@ -21,7 +21,8 @@ def main() -> None:
 
     running = True
     while running:
-        world.update()
+        if not ctrl.paused:
+            world.update()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False

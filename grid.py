@@ -36,7 +36,8 @@ class Grid:
         for dx in range(-radius, radius + 1):
             for dy in range(-radius, radius + 1):
                 if dx**2 + dy**2 <= (radius + 0.5)**2:
-                    self.set_cell(x+dx, y+dy, value)
+                    if value == Element.EMPTY or self.is_free(x+dx,y+dy):
+                        self.set_cell(x+dx, y+dy, value)
     def line(self,x,y,last_pos, radius, value):
         if last_pos is None:
             self.circle(x,y,radius,value)

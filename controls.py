@@ -1,5 +1,5 @@
 """Handle input."""
-from elements import Element
+from elements import Element, ELEMENTS
 import config
 import pygame
 
@@ -13,8 +13,14 @@ class Controls:
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
-            #print(event
-            pass
+            if event.key == pygame.K_SPACE:
+                self.paused = not self.paused
+            elif event.key == pygame.K_c:
+                self.grid.clear()
+            else:
+                for element, spec in ELEMENTS.items():
+                    if event.unicode == spec.hotkey:
+                        self.selected = element
         elif event.type == pygame.MOUSEWHEEL:
             self.radius += event.y
             self.radius = max(config.MIN_BRUSH_RADIUS,
