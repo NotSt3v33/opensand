@@ -1,6 +1,6 @@
 import random
 
-from elements import Element, State, ELEMENT_STATE
+from elements import Element, State, ELEMENT_STATE, ELEMENT_DENSITY
 
 
 class Grid:
@@ -65,25 +65,25 @@ class Grid:
     def is_free(self,x,y):
         return self.in_bounds(x,y) and self.get_cell(x,y) == Element.EMPTY
     def powder(self,x,y):
-        if self.is_free(x, y + 1):
+        if self.can_move(x,y,x, y + 1):
             self.swap_cells(x, y, x, y + 1)
         else:
             directions = []
-            if self.is_free(x + 1, y + 1):
+            if self.can_move(x,y,x + 1, y + 1):
                 directions.append(1)
-            if self.is_free(x - 1, y + 1):
+            if self.can_move(x,y,x - 1, y + 1):
                 directions.append(-1)
             if directions:
                 direction = random.choice(directions)
                 self.swap_cells(x, y, x + direction, y + 1)
     def liquid(self,x,y):
-        if self.is_free(x, y + 1):
+        if self.can_move(x, y, x, y + 1):
             self.swap_cells(x, y, x, y + 1)
         else:
             directions = []
-            if self.is_free(x + 1, y + 1):
+            if self.can_move(x,y,x + 1, y + 1):
                 directions.append((1,1))
-            if self.is_free(x - 1, y + 1):
+            if self.can_move(x,y,x - 1, y + 1):
                 directions.append((-1,1))
             if not directions:
                 if self.is_free(x + 1, y):
@@ -93,6 +93,37 @@ class Grid:
             if directions:
                 direction = random.choice(directions)
                 self.swap_cells(x, y, x + direction[0], y + direction[1])
+    def gas(self,x,y):
+        if self.can_move(x, y, x, y - 1):
+            self.swap_cells(x, y, x, y - 1)
+        else:
+            directions = []
+            if self.can_move(x,y,x + 1, y - 1):
+                directions.append((1,-1))
+            if self.can_move(x,y,x - 1, y - 1):
+                directions.append((-1,-1))
+            if not directions:
+                if self.is_free(x + 1, y):
+                    directions.append((1,0))
+                if self.is_free(x - 1, y):
+                    directions.append((-1,0))
+            if directions:
+                direction = random.choice(directions)
+                self.swap_cells(x, y, x + direction[0], y + direction[1])
+    def can_move(self,x1,y1,x2,y2):
+        if not self.in_bounds(x2,y2):
+            return False
+        dest = self.get_cell(x2,y2)
+        dest_density = ELEMENT_DENSITY[dest]
+        if ELEMENT_STATE[dest] in (State.POWDER, State.SOLID):
+            return False
+        #going down, need bigger density
+        orig_density = ELEMENT_DENSITY[self.get_cell(x1,y1)]
+        if y2 > y1 and orig_density>dest_density:
+            return True
+        elif y2 < y1 and orig_density<dest_density:
+            return True
+        return False
     def update(self):
         self.tick += 1
         for y in range(self.height-1, -1, -1):
@@ -106,3 +137,5 @@ class Grid:
                     self.powder(x,y)
                 elif ELEMENT_STATE[current] == State.LIQUID:
                     self.liquid(x,y)
+                elif ELEMENT_STATE[current] == State.GAS:
+                    self.gas(x,y)
