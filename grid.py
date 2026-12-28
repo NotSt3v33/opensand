@@ -1,6 +1,6 @@
 import random
 
-from elements import Element, State, ELEMENT_STATE, ELEMENT_DENSITY
+from elements import Element, State, ELEMENT_STATE, ELEMENT_DENSITY, ELEMENT_LIFETIME
 
 
 class Grid:
@@ -17,6 +17,7 @@ class Grid:
         self.height: int  = height
         self.cells: list[int] = height * width * [Element.EMPTY]
         self.last_update: list[int] = height * width * [0]
+        self.lifetime: list[int] = height * width * [-1]
         self.tick: int = 0
         self.indexes = list(range(0, self.width))
     def in_bounds(self, x: int, y:int) -> bool:
@@ -32,6 +33,7 @@ class Grid:
         """Sets the value inside cel;"""
         if self.in_bounds(x, y):
             self.cells[y * self.width + x] = value
+            self.lifetime[y * self.width + x] = random.randint(*ELEMENT_LIFETIME[self.get_cell(x,y)])
     def circle(self,x, y, radius, value):
         for dx in range(-radius, radius + 1):
             for dy in range(-radius, radius + 1):
@@ -56,7 +58,8 @@ class Grid:
         i1: int = y1 * self.width + x1
         i2: int = y2 * self.width + x2
         self.cells[i1], self.cells[i2] = self.cells[i2], self.cells[i1]
-        self.last_update[i2] = self.tick
+        self.last_update[i1], self.last_update[i2] = self.tick, self.tick
+        self.lifetime[i1], self.lifetime[i2] = self.lifetime[i2], self.lifetime[i1]
     def clear(self):
         for x in range(0,self.width):
             for y in range(0,self.height):
@@ -117,6 +120,8 @@ class Grid:
         dest_density = ELEMENT_DENSITY[dest]
         if ELEMENT_STATE[dest] in (State.POWDER, State.SOLID):
             return False
+        if self.last_update[y2 * self.width + x2] == self.tick and ELEMENT_STATE[dest] != State.EMPTY:
+            return False
         #going down, need bigger density
         orig_density = ELEMENT_DENSITY[self.get_cell(x1,y1)]
         if y2 > y1 and orig_density>dest_density:
@@ -130,9 +135,16 @@ class Grid:
             random.shuffle(self.indexes)
             for x in self.indexes:
                 current = self.get_cell(x,y)
+                ind = y*self.width + x
                 if (current == Element.EMPTY or
-                        self.last_update[y*self.width + x] == self.tick):
+                        self.last_update[ind] == self.tick):
                     continue
+                if self.lifetime[ind] != -1:
+                    if self.lifetime[ind] == 0:
+                        self.set_cell(x,y,Element.EMPTY)
+                        continue
+                    else:
+                        self.lifetime[ind]-=1
                 if ELEMENT_STATE[current] == State.POWDER:
                     self.powder(x,y)
                 elif ELEMENT_STATE[current] == State.LIQUID:

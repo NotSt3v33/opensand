@@ -34,7 +34,9 @@ class ElementSpec:
     hotkey: str | None
     state: int
     density: int
+    lifetime: tuple[int,int] = (-1,-1)
     flammable: bool = False
+
 
 ELEMENTS: dict[Element, ElementSpec] = {
     Element.EMPTY: ElementSpec(name="Empty", color=BG_COLOR, hotkey=None, state = State.EMPTY, density=5),
@@ -42,7 +44,7 @@ ELEMENTS: dict[Element, ElementSpec] = {
     Element.STONE: ElementSpec(name="Stone", color=(163,161,156), hotkey="2", state=State.SOLID, density=100),
     Element.WATER: ElementSpec(name="Water", color=(0, 56, 255), hotkey="3", state=State.LIQUID, density=10),
     Element.WOOD: ElementSpec(name="Wood", color=(139, 69, 19), hotkey="4", state=State.SOLID, density=100, flammable=True),
-    Element.STEAM: ElementSpec(name="Steam", color=(255, 255, 255), hotkey="5", state=State.GAS, density=4)
+    Element.STEAM: ElementSpec(name="Steam", color=(255, 255, 255), hotkey="5", state=State.GAS, density=4, lifetime=(120,240))
 
 }
 
@@ -56,4 +58,8 @@ ELEMENT_STATE = tuple(
 )
 ELEMENT_DENSITY = tuple(
     ELEMENTS[elem].density for elem in Element
+)
+
+ELEMENT_LIFETIME = tuple(
+    ELEMENTS[elem].lifetime for elem in Element
 )
