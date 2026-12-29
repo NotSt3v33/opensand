@@ -35,6 +35,7 @@ class Grid:
         if self.in_bounds(x, y):
             self.cells[y * self.width + x] = value
             self.lifetime[y * self.width + x] = random.randint(*ELEMENT_LIFETIME[self.get_cell(x,y)])
+            self.last_update[y * self.width + x] = self.tick
     def circle(self,x, y, radius, value):
         for dx in range(-radius, radius + 1):
             for dy in range(-radius, radius + 1):
@@ -134,10 +135,15 @@ class Grid:
         if self.get_cell(x,y) == Element.FIRE:
             for dx in range(-1,2):
                 for dy in range(-1,2):
-                    if not self.in_bounds(x+dx,y+dy):
+                    if not self.in_bounds(x+dx,y+dy) or self.last_update[(y+dy) * self.width + x+dx] == self.tick:
                         continue
-                    if ELEMENT_FLAMMABLE[self.get_cell(x+dx,y+dy)] and random.random() < config.FIRE_SPREAD_CHANCE and self.last_update[(y+dy) * self.width + x+dx] != self.tick:
+                    if ELEMENT_FLAMMABLE[self.get_cell(x+dx,y+dy)] and random.random() < config.FIRE_SPREAD_CHANCE:
                         self.set_cell(x+dx,y+dy,Element.FIRE)
+                    elif self.get_cell(x+dx,y+dy) == Element.WATER:
+                        self.set_cell(x+dx,y+dy, Element.STEAM)
+                        self.set_cell(x,y, Element.EMPTY)
+                        return True
+
     def update(self):
         self.tick += 1
         for y in range(self.height-1, -1, -1):
@@ -155,7 +161,8 @@ class Grid:
                     else:
                         self.lifetime[ind]-=1
 
-                self.react(x,y)
+                if self.react(x,y):
+                    continue
                 if ELEMENT_STATE[current] == State.POWDER:
                     self.powder(x,y)
                 elif ELEMENT_STATE[current] == State.LIQUID:
