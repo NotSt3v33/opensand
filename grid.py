@@ -1,6 +1,7 @@
 import random
 
-from elements import Element, State, ELEMENT_STATE, ELEMENT_DENSITY, ELEMENT_LIFETIME
+import config
+from elements import Element, State, ELEMENT_STATE, ELEMENT_DENSITY, ELEMENT_LIFETIME, ELEMENT_FLAMMABLE
 
 
 class Grid:
@@ -129,6 +130,14 @@ class Grid:
         elif y2 < y1 and orig_density<dest_density:
             return True
         return False
+    def react(self,x,y):
+        if self.get_cell(x,y) == Element.FIRE:
+            for dx in range(-1,2):
+                for dy in range(-1,2):
+                    if not self.in_bounds(x+dx,y+dy):
+                        continue
+                    if ELEMENT_FLAMMABLE[self.get_cell(x+dx,y+dy)] and random.random() < config.FIRE_SPREAD_CHANCE and self.last_update[(y+dy) * self.width + x+dx] != self.tick:
+                        self.set_cell(x+dx,y+dy,Element.FIRE)
     def update(self):
         self.tick += 1
         for y in range(self.height-1, -1, -1):
@@ -145,6 +154,8 @@ class Grid:
                         continue
                     else:
                         self.lifetime[ind]-=1
+
+                self.react(x,y)
                 if ELEMENT_STATE[current] == State.POWDER:
                     self.powder(x,y)
                 elif ELEMENT_STATE[current] == State.LIQUID:

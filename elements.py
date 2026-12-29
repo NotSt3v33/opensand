@@ -16,6 +16,7 @@ class Element(IntEnum):
     WATER = 3
     WOOD = 4
     STEAM = 5
+    FIRE = 6
 
 class State(IntEnum):
     POWDER = 0
@@ -44,8 +45,8 @@ ELEMENTS: dict[Element, ElementSpec] = {
     Element.STONE: ElementSpec(name="Stone", color=(163,161,156), hotkey="2", state=State.SOLID, density=100),
     Element.WATER: ElementSpec(name="Water", color=(0, 56, 255), hotkey="3", state=State.LIQUID, density=10),
     Element.WOOD: ElementSpec(name="Wood", color=(139, 69, 19), hotkey="4", state=State.SOLID, density=100, flammable=True),
-    Element.STEAM: ElementSpec(name="Steam", color=(255, 255, 255), hotkey="5", state=State.GAS, density=4, lifetime=(120,240))
-
+    Element.STEAM: ElementSpec(name="Steam", color=(255, 255, 255), hotkey="5", state=State.GAS, density=4, lifetime=(120,240)),
+    Element.FIRE: ElementSpec(name="Fire", color=(255, 90, 0), hotkey="6", state=State.GAS, density=4, lifetime=(30,60))
 }
 
 # Translate cell IDs into (R, G, B) tuples.
@@ -59,7 +60,9 @@ ELEMENT_STATE = tuple(
 ELEMENT_DENSITY = tuple(
     ELEMENTS[elem].density for elem in Element
 )
-
 ELEMENT_LIFETIME = tuple(
     ELEMENTS[elem].lifetime for elem in Element
+)
+ELEMENT_FLAMMABLE = tuple(
+    ELEMENTS[elem].flammable for elem in Element
 )
