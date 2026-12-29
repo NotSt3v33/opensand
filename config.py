@@ -15,8 +15,8 @@ WINDOW_H: int = CANVAS_H + CONTROL_PANEL_H
 # Simulation
 TARGET_FPS: int = 60
 DEFAULT_TICKRATE: int = 60
-MIN_TICKRATE: int = 10
-MAX_TICKRATE: int = 480
+MIN_TICKRATE: int = 30
+MAX_TICKRATE: int = 120
 FIRE_SPREAD_CHANCE: float = 0.01
 
 # Default brush parameters

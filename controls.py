@@ -10,6 +10,7 @@ class Controls:
         self.radius = config.DEFAULT_BRUSH_RADIUS
         self.grid = grid
         self.last_pos = None
+        self.current_tickrate = config.DEFAULT_TICKRATE
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:

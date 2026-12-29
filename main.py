@@ -6,7 +6,6 @@ import config
 import controls
 import grid
 import renderer
-from elements import Element
 
 
 def main() -> None:
@@ -18,11 +17,21 @@ def main() -> None:
     world = grid.Grid(config.GRID_W, config.GRID_H)
     r = renderer.Renderer(world)
     ctrl = controls.Controls(world)
-
+    accumulator = 0
     running = True
+    delta = 0
     while running:
         if not ctrl.paused:
-            world.update()
+            accumulator += delta
+            steps = 0 # this frame
+            tick_time = 1000 / ctrl.current_tickrate
+            while accumulator >= tick_time:
+                world.update()
+                steps += 1
+                accumulator -= tick_time
+                if steps >= 3:
+                    accumulator = 0
+                    break
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -33,7 +42,7 @@ def main() -> None:
         r.render(window,x,y,radius)
         pygame.display.flip()
         pygame.display.set_caption(f"opensand FPS: {clock.get_fps():.0f}")
-        clock.tick(config.TARGET_FPS)
+        delta = clock.tick(config.TARGET_FPS) # returns in ms
     pygame.quit()
 
 if __name__ == "__main__":
