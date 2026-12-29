@@ -118,6 +118,9 @@ class Grid:
     def can_move(self,x1,y1,x2,y2):
         if not self.in_bounds(x2,y2):
             return False
+        if x1 != x2:
+            if ELEMENT_STATE[self.get_cell(x2, y1)] == State.SOLID:
+                return False
         dest = self.get_cell(x2,y2)
         dest_density = ELEMENT_DENSITY[dest]
         if ELEMENT_STATE[dest] in (State.POWDER, State.SOLID):
